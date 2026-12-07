@@ -78,6 +78,7 @@ export async function bootstrap(): Promise<BootstrapHandle> {
       },
     });
 
+    await game.loadFighters();
     game.start();
     loadingOverlay.hidden = true;
   } catch (error: unknown) {

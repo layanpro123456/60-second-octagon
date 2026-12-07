@@ -1,4 +1,10 @@
 import { Engine } from "@babylonjs/core";
+import type { Fighter } from "../fighters/Fighter";
+import { createFighter } from "../fighters/FighterFactory";
+import {
+  DEFAULT_OPPONENT_MANIFEST,
+  DEFAULT_PLAYER_MANIFEST,
+} from "../fighters/FighterStats";
 import { createGameScene, type CreatedScene } from "../scene/SceneFactory";
 import { DisposableGroup, type Disposable } from "../utils/DisposableGroup";
 import { PerformanceMonitor } from "../utils/PerformanceMonitor";
@@ -24,6 +30,8 @@ export class Game implements Disposable {
 
   private currentScene: CreatedScene;
   private perfMonitor: PerformanceMonitor;
+  private playerFighter: Fighter | null = null;
+  private opponentFighter: Fighter | null = null;
   private renderLoopActive = false;
   private contextLost = false;
   private disposed = false;
@@ -79,6 +87,40 @@ export class Game implements Disposable {
     return this.renderTickCount;
   }
 
+  public get player(): Fighter | null {
+    return this.playerFighter;
+  }
+
+  public get opponent(): Fighter | null {
+    return this.opponentFighter;
+  }
+
+  public async loadFighters(): Promise<void> {
+    if (this.disposed) {
+      throw new Error("Cannot load fighters on a disposed Game.");
+    }
+
+    const { scene, roots } = this.currentScene;
+    const [player, opponent] = await Promise.all([
+      createFighter(scene, roots.fighters, "player", DEFAULT_PLAYER_MANIFEST),
+      createFighter(
+        scene,
+        roots.fighters,
+        "opponent",
+        DEFAULT_OPPONENT_MANIFEST,
+      ),
+    ]);
+
+    if (this.disposed || this.currentScene.scene !== scene) {
+      player.dispose();
+      opponent.dispose();
+      return;
+    }
+
+    this.playerFighter = this.sceneDisposables.add(player);
+    this.opponentFighter = this.sceneDisposables.add(opponent);
+  }
+
   public registerSystem(system: GameSystem): void {
     if (this.disposed) {
       system.dispose();
@@ -112,6 +154,8 @@ export class Game implements Disposable {
     }
 
     this.systems.length = 0;
+    this.playerFighter = null;
+    this.opponentFighter = null;
     this.sceneDisposables.dispose();
     this.sceneDisposables = new DisposableGroup();
 
@@ -137,6 +181,8 @@ export class Game implements Disposable {
     }
 
     this.systems.length = 0;
+    this.playerFighter = null;
+    this.opponentFighter = null;
     this.sceneDisposables.dispose();
     this.currentScene.scene.dispose();
     this.engineDisposables.dispose();

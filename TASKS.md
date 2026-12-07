@@ -41,14 +41,14 @@ Tasks are ordered by dependency. An AI coding agent should take one unchecked ta
 
 ## D. Fighter setup and animation
 
-- [ ] D01 — Define canonical `FighterStats`, `FighterRuntime`, and fighter ID types in `combat/CombatTypes.ts`.
-- [ ] D02 — Define `FighterAssetManifest` and required bone alias validation.
-- [ ] D03 — Implement `FighterFactory` with procedural placeholder fallback.
-- [ ] D04 — Load a fighter model through Babylon.js `SceneLoader`/asset container API.
-- [ ] D05 — Implement `FighterAnimator` with named animation lookup and safe fallback.
-- [ ] D06 — Create player and opponent roots with consistent forward orientation.
-- [ ] D07 — Add idle, guard, walk, strike, hit-react, and KO animation state mapping.
-- [ ] D08 — Verify both fighters load and can play each mapped animation.
+- [x] D01 — Define canonical `FighterStats`, `FighterRuntime`, and fighter ID types in `combat/CombatTypes.ts`.
+- [x] D02 — Define `FighterAssetManifest` and required bone alias validation.
+- [x] D03 — Implement `FighterFactory` with procedural placeholder fallback.
+- [x] D04 — Load a fighter model through Babylon.js `SceneLoader`/asset container API.
+- [x] D05 — Implement `FighterAnimator` with named animation lookup and safe fallback.
+- [x] D06 — Create player and opponent roots with consistent forward orientation.
+- [x] D07 — Add idle, guard, walk, strike, hit-react, and KO animation state mapping.
+- [x] D08 — Verify both fighters load and can play each mapped animation.
 
 ## E. Input and gestures
 

@@ -1,13 +1,8 @@
-import {
-  Color4,
-  Engine,
-  FreeCamera,
-  HemisphericLight,
-  Scene,
-  Vector3,
-} from "@babylonjs/core";
+import { Game } from "./Game";
+import { DEFAULT_GAME_CONFIG } from "./GameConfig";
 
 export interface BootstrapHandle {
+  readonly game: Game;
   dispose: () => void;
 }
 
@@ -33,15 +28,18 @@ export async function bootstrap(): Promise<BootstrapHandle> {
   const errorMessageEl = getRequiredElement<HTMLElement>("#error-message");
   const retryButton = getRequiredElement<HTMLButtonElement>("#error-retry-btn");
 
-  const listeners = new AbortController();
-  let engine: Engine | null = null;
-  let scene: Scene | null = null;
+  const uiListeners = new AbortController();
+  let game: Game | null = null;
   let disposed = false;
 
-  const showError = (error: unknown): void => {
+  const showError = (message: string): void => {
     loadingOverlay.hidden = true;
-    errorMessageEl.textContent = formatErrorMessage(error);
+    errorMessageEl.textContent = message;
     errorOverlay.hidden = false;
+  };
+
+  const hideError = (): void => {
+    errorOverlay.hidden = true;
   };
 
   const dispose = (): void => {
@@ -49,18 +47,11 @@ export async function bootstrap(): Promise<BootstrapHandle> {
       return;
     }
     disposed = true;
-    listeners.abort();
+    uiListeners.abort();
 
-    if (engine) {
-      engine.stopRenderLoop();
-    }
-    if (scene) {
-      scene.dispose();
-      scene = null;
-    }
-    if (engine) {
-      engine.dispose();
-      engine = null;
+    if (game) {
+      game.dispose();
+      game = null;
     }
   };
 
@@ -69,60 +60,31 @@ export async function bootstrap(): Promise<BootstrapHandle> {
     () => {
       window.location.reload();
     },
-    { signal: listeners.signal },
+    { signal: uiListeners.signal },
   );
 
   try {
-    errorOverlay.hidden = true;
+    hideError();
     loadingOverlay.hidden = false;
 
-    engine = new Engine(canvas, true, {
-      preserveDrawingBuffer: false,
-      stencil: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-
-    scene = new Scene(engine);
-    scene.clearColor = new Color4(0.03, 0.04, 0.06, 1);
-
-    const camera = new FreeCamera(
-      "boot-camera",
-      new Vector3(0, 2.2, -8),
-      scene,
-    );
-    camera.setTarget(Vector3.Zero());
-
-    const fillLight = new HemisphericLight(
-      "boot-fill-light",
-      new Vector3(0, 1, 0),
-      scene,
-    );
-    fillLight.intensity = 0.7;
-
-    window.addEventListener(
-      "resize",
-      () => {
-        engine?.resize();
+    game = new Game(canvas, DEFAULT_GAME_CONFIG, {
+      onContextLost: () => {
+        showError(
+          "Graphics context was lost. Waiting for browser recovery, or tap Retry to reload.",
+        );
       },
-      { signal: listeners.signal },
-    );
-
-    const activeEngine = engine;
-    const activeScene = scene;
-
-    activeEngine.runRenderLoop(() => {
-      if (!disposed) {
-        activeScene.render();
-      }
+      onContextRestored: () => {
+        hideError();
+      },
     });
 
+    game.start();
     loadingOverlay.hidden = true;
   } catch (error: unknown) {
     dispose();
-    showError(error);
+    showError(formatErrorMessage(error));
     throw error;
   }
 
-  return { dispose };
+  return { game, dispose };
 }

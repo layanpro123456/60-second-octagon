@@ -17,15 +17,15 @@ Tasks are ordered by dependency. An AI coding agent should take one unchecked ta
 
 ## B. Engine and scene lifecycle
 
-- [ ] B01 — Implement `GameConfig.ts` with typed performance and gameplay constants.
-- [ ] B02 — Implement `Game.ts` as the owner of engine, scene, systems, and lifecycle.
-- [ ] B03 — Create WebGL2 `Engine` with conservative mobile settings and resize handling.
-- [ ] B04 — Create `SceneFactory.ts` with camera, clear color, and exponential fog.
-- [ ] B05 — Implement a `DisposableGroup` for observer tokens and owned disposables.
-- [ ] B06 — Add a single render/update loop with clamped delta and fixed-step accumulator.
-- [ ] B07 — Add development-only `SceneInstrumentation`/`EngineInstrumentation`.
-- [ ] B08 — Add WebGL context lost/restored handling and visible recovery UI.
-- [ ] B09 — Verify scene disposal and recreation without duplicate render loops.
+- [x] B01 — Implement `GameConfig.ts` with typed performance and gameplay constants.
+- [x] B02 — Implement `Game.ts` as the owner of engine, scene, systems, and lifecycle.
+- [x] B03 — Create WebGL2 `Engine` with conservative mobile settings and resize handling.
+- [x] B04 — Create `SceneFactory.ts` with camera, clear color, and exponential fog.
+- [x] B05 — Implement a `DisposableGroup` for observer tokens and owned disposables.
+- [x] B06 — Add a single render/update loop with clamped delta and fixed-step accumulator.
+- [x] B07 — Add development-only `SceneInstrumentation`/`EngineInstrumentation`.
+- [x] B08 — Add WebGL context lost/restored handling and visible recovery UI.
+- [x] B09 — Verify scene disposal and recreation without duplicate render loops.
 
 ## C. Arena and lighting
 

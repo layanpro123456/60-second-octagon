@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>60-Second Octagon</title>
+  </head>
+  <body>
+    <div id="app-root">
+      <canvas id="game-canvas" aria-label="60-Second Octagon Arena"></canvas>
+
+      <div id="hud-layer" aria-live="off"></div>
+
+      <div
+        id="loading-overlay"
+        class="overlay"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading game"
+      >
+        <div class="overlay-card">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p id="loading-message" class="overlay-title">Loading Octagon…</p>
+        </div>
+      </div>
+
+      <div
+        id="error-overlay"
+        class="overlay"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      >
+        <div class="overlay-card overlay-card--error">
+          <h1 class="overlay-title">Unable to Start</h1>
+          <p id="error-message" class="overlay-body"></p>
+          <button id="error-retry-btn" class="btn-primary" type="button">
+            Retry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

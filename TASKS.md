@@ -29,15 +29,15 @@ Tasks are ordered by dependency. An AI coding agent should take one unchecked ta
 
 ## C. Arena and lighting
 
-- [ ] C01 — Implement octagon vertex generation for exactly eight sides.
-- [ ] C02 — Build octagon floor mesh and assign one shared material.
-- [ ] C03 — Build eight fence panel meshes with shared alpha chain-link material.
-- [ ] C04 — Add padded boundary and corner posts using shared geometry/material where possible.
-- [ ] C05 — Add simple ring floor physics aggregate and gameplay boundary constraints.
-- [ ] C06 — Add dark stadium background and exponential fog tuning.
-- [ ] C07 — Add overhead `SpotLight` and low-cost ambient fill.
-- [ ] C08 — Add two to four transparent fake volumetric cone meshes.
-- [ ] C09 — Count draw calls and merge/reuse static geometry where practical.
+- [x] C01 — Implement octagon vertex generation for exactly eight sides.
+- [x] C02 — Build octagon floor mesh and assign one shared material.
+- [x] C03 — Build eight fence panel meshes with shared alpha chain-link material.
+- [x] C04 — Add padded boundary and corner posts using shared geometry/material where possible.
+- [x] C05 — Add simple ring floor physics aggregate and gameplay boundary constraints.
+- [x] C06 — Add dark stadium background and exponential fog tuning.
+- [x] C07 — Add overhead `SpotLight` and low-cost ambient fill.
+- [x] C08 — Add two to four transparent fake volumetric cone meshes.
+- [x] C09 — Count draw calls and merge/reuse static geometry where practical.
 
 ## D. Fighter setup and animation
 

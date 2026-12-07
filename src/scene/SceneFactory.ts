@@ -1,14 +1,14 @@
 import {
   Color3,
   Color4,
-  FreeCamera,
-  HemisphericLight,
   Scene,
   TransformNode,
-  Vector3,
   type Engine,
 } from "@babylonjs/core";
 import type { GameConfig } from "../app/GameConfig";
+import { buildOctagonArena, type ArenaBuildResult } from "./ArenaBuilder";
+import { CameraDirector } from "./CameraDirector";
+import { createArenaLighting, type ArenaLightingRig } from "./Lighting";
 
 export interface SceneRoots {
   readonly environment: TransformNode;
@@ -18,13 +18,15 @@ export interface SceneRoots {
 
 export interface CreatedScene {
   readonly scene: Scene;
-  readonly camera: FreeCamera;
+  readonly cameraDirector: CameraDirector;
+  readonly arena: ArenaBuildResult;
+  readonly lighting: ArenaLightingRig;
   readonly roots: SceneRoots;
 }
 
 /**
  * Creates a configured Babylon.js Scene with clear color, exponential fog,
- * default camera/fill light, and named root TransformNodes for explicit ownership.
+ * octagon arena, lighting rig, camera director, and named root TransformNodes.
  */
 export function createGameScene(
   engine: Engine,
@@ -48,24 +50,15 @@ export function createGameScene(
   const fighters = new TransformNode("__fighters", scene);
   const effects = new TransformNode("__effects", scene);
 
-  const camera = new FreeCamera(
-    "main-camera",
-    new Vector3(0, 2.4, -8.5),
-    scene,
-  );
-  camera.setTarget(new Vector3(0, 1.1, 0));
-
-  const ambientFill = new HemisphericLight(
-    "ambient-fill",
-    new Vector3(0, 1, 0),
-    scene,
-  );
-  ambientFill.intensity = 0.65;
-  ambientFill.parent = environment;
+  const cameraDirector = new CameraDirector(scene);
+  const arena = buildOctagonArena(scene, environment, config);
+  const lighting = createArenaLighting(scene, environment);
 
   return {
     scene,
-    camera,
+    cameraDirector,
+    arena,
+    lighting,
     roots: {
       environment,
       fighters,

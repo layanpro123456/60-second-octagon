@@ -163,6 +163,7 @@ export class Game implements Disposable {
       () => {
         if (!this.disposed && !this.contextLost) {
           this.engine.resize();
+          this.currentScene.cameraDirector.updateViewportFraming();
         }
       },
       { signal: windowListeners.signal },

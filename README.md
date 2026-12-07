@@ -1,6 +1,11 @@
 # 60-Second Octagon
 
+[![CI/CD](https://github.com/layanpro123456/60-second-octagon/actions/workflows/ci.yml/badge.svg)](https://github.com/layanpro123456/60-second-octagon/actions/workflows/ci.yml)
+
 > A mobile-first, 3D arcade MMA browser game built with **Babylon.js**, **TypeScript**, **Vite**, and **Havok Physics V2**.
+
+- **GitHub Actions CI/CD:** [View Workflow Runs](https://github.com/layanpro123456/60-second-octagon/actions/workflows/ci.yml)
+- **Live Build (GitHub Pages):** [Play 60-Second Octagon](https://layanpro123456.github.io/60-second-octagon/)
 
 Step into the octagon for a fast, high-stakes **60-second round**. Read your opponent's telegraphed strikes, manage your stamina, slip into counter windows, and finish the fight by knockout or decision.
 

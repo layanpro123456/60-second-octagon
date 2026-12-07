@@ -140,3 +140,11 @@ The two-week MVP delivers a playable 60-second bout with placeholder/optimized f
 | Mobile GPU cannot sustain target | Lower crowd update rate, disable shadows, reduce render scale and particles |
 | Under-3-second load target is missed | Keep first scene procedural; lazy-load optional assets and compress textures |
 | Scope expands into grappling/multiplayer | Treat all non-goals as out of scope for this release |
+
+## Realistic GLB Fighter Upgrade (TODO)
+
+Tracked in `TASKS.md` as **Section L (`L01`–`L09`)** (not yet implemented; currently using procedural placeholder fighters):
+
+- Source two free, commercially licensed rigged muscular male fighters (MakeHuman/MPFB2 CC0 or verified Sketchfab CC0/CC-BY) and track attribution in `public/assets/ATTRIBUTION.md`.
+- Optimize and export `fighter_blue.glb` and `fighter_red.glb` in Blender (`+Z` forward, `y = 0` feet, `≤ 2–3` meshes, `≤ 1024×1024` PBR textures, `≤ 65` bones).
+- Add GLB orientation normalization, animation blending, lightweight PBR environment lighting (IBL), and mobile budget verification (`< 30` draw calls, `< 3s` load).

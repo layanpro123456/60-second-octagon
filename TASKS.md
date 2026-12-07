@@ -50,6 +50,18 @@ Tasks are ordered by dependency. An AI coding agent should take one unchecked ta
 - [x] D07 — Add idle, guard, walk, strike, hit-react, and KO animation state mapping.
 - [x] D08 — Verify both fighters load and can play each mapped animation.
 
+### L. Realistic GLB fighter integration (TODO)
+
+- [ ] L01 — Source two free, commercially licensed rigged muscular male fighter models (MakeHuman/MPFB2 CC0 or verified Sketchfab CC0/CC-BY) and document sources/licenses in `public/assets/ATTRIBUTION.md`.
+- [ ] L02 — Prepare and export `public/assets/fighters/fighter_blue.glb` and `fighter_red.glb` in Blender (`+Z` forward, feet at `y = 0`, `1 unit = 1 m`, ≤ 2–3 merged meshes, ≤ 18k triangles, ≤ 1024×1024 PBR textures, ≤ 65 bones).
+- [ ] L03 — Verify humanoid skeleton bone naming, skin weights, and root-motion-free animations (`idle`, `guard`, `walk`, `jab`, `cross`, `hook_lead`, `hook_rear`, `head_kick`, `hit_react`, `ko`).
+- [ ] L04 — Update `FighterStats.ts` manifests (`modelUrl` with `import.meta.env.BASE_URL`, `isPlaceholder: false`) and extend bone aliases for ragdoll limbs if needed.
+- [ ] L05 — Update `FighterFactory.ts` for GLB orientation normalization, clean container disposal on validation failure, and optional shared `AssetContainer` instancing.
+- [ ] L06 — Update `FighterAnimator.ts` to add smooth animation cross-fade blending and duration scaling aligned with combat timings.
+- [ ] L07 — Add lightweight IBL environment lighting (`environmentTexture`) in `SceneFactory.ts` / `Lighting.ts` for accurate PBR skin and gear rendering on mobile.
+- [ ] L08 — Add unit tests for realistic GLB skeleton bone validation and failed-GLB disposal/fallback.
+- [ ] L09 — Verify draw calls (< 30), load time (< 3s), and 60 FPS target on desktop and mobile emulation with both GLB fighters loaded.
+
 ## E. Input and gestures
 
 - [ ] E01 — Define `GestureSample`, `GestureConfig`, and `CombatAction`.
